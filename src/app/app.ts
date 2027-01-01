@@ -1,8 +1,8 @@
-
 import {
   Component,
   HostListener,
-  OnDestroy
+  OnDestroy,
+  AfterViewInit
 } from '@angular/core';
 
 interface CursorParticle {
@@ -20,19 +20,22 @@ interface CursorParticle {
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App implements OnDestroy {
+export class App implements AfterViewInit, OnDestroy {
   scrollProgress = 0;
   activeSection = 'home';
 
+  isLightTheme = false;
+
   cursorX = -100;
   cursorY = -100;
-
   cursorParticles: CursorParticle[] = [];
 
   private particleId = 0;
   private lastParticleTime = 0;
   private previousX = -100;
   private previousY = -100;
+
+  private observer?: IntersectionObserver;
 
   private readonly sectionIds = [
     'home',
@@ -43,13 +46,99 @@ export class App implements OnDestroy {
     'contact'
   ];
 
+  constructor() {
+    this.loadTheme();
+  }
+
+  ngAfterViewInit(): void {
+    this.initializeRevealAnimations();
+  }
+
+  /* ========================================
+     THEME MANAGEMENT
+  ======================================== */
+
+  private loadTheme(): void {
+    try {
+      this.isLightTheme =
+        localStorage.getItem('portfolio-theme') === 'light';
+
+      this.applyTheme();
+    } catch {
+      this.isLightTheme = false;
+      this.applyTheme();
+    }
+  }
+
+  toggleTheme(): void {
+    this.isLightTheme = !this.isLightTheme;
+    this.applyTheme();
+
+    try {
+      localStorage.setItem(
+        'portfolio-theme',
+        this.isLightTheme ? 'light' : 'dark'
+      );
+    } catch {
+      // Theme remains active for the current session.
+    }
+  }
+
+  private applyTheme(): void {
+    if (typeof document === 'undefined') return;
+
+    document.body.classList.toggle(
+      'light-theme',
+      this.isLightTheme
+    );
+  }
+
+  /* ========================================
+     SCROLL REVEAL
+  ======================================== */
+
+  private initializeRevealAnimations(): void {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    this.observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            this.observer?.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    );
+
+    const elements = document.querySelectorAll(
+      '.section-heading, .about-card, .skills-card, .project-card, .journey-column, .contact-email, .contact-socials'
+    );
+
+    elements.forEach(element => {
+      element.classList.add('reveal-element');
+      this.observer?.observe(element);
+    });
+  }
+
+  /* ========================================
+     SCROLL PROGRESS & ACTIVE NAVIGATION
+  ======================================== */
+
   @HostListener('window:scroll')
   onWindowScroll(): void {
     const scrollHeight =
       document.documentElement.scrollHeight - window.innerHeight;
 
     this.scrollProgress = scrollHeight > 0
-      ? Math.min(100, Math.max(0, (window.scrollY / scrollHeight) * 100))
+      ? Math.min(
+          100,
+          Math.max(0, (window.scrollY / scrollHeight) * 100)
+        )
       : 0;
 
     this.updateActiveSection();
@@ -78,6 +167,10 @@ export class App implements OnDestroy {
       this.activeSection = 'contact';
     }
   }
+
+  /* ========================================
+     CURSOR TRAIL
+  ======================================== */
 
   @HostListener('window:mousemove', ['$event'])
   onMouseMove(event: MouseEvent): void {
@@ -125,7 +218,12 @@ export class App implements OnDestroy {
     );
   }
 
+  /* ========================================
+     CLEANUP
+  ======================================== */
+
   ngOnDestroy(): void {
+    this.observer?.disconnect();
     this.cursorParticles = [];
   }
 }

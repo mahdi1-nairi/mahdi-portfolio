@@ -1,24 +1,16 @@
 
 <!-- SKIP LINK -->
-<a class="skip-link" href="#main-content">
-  Skip to main content
-</a>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- SCROLL PROGRESS -->
-<div
-  class="scroll-progress-track"
-  role="progressbar"
-  aria-label="Page scroll progress"
-  [attr.aria-valuenow]="scrollProgress"
-  aria-valuemin="0"
-  aria-valuemax="100">
+<div class="scroll-progress-track" aria-hidden="true">
   <div
     class="scroll-progress-bar"
     [style.width.%]="scrollProgress">
   </div>
 </div>
 
-<!-- ELECTRIC BLUE CURSOR TAIL -->
+<!-- CURSOR TRAIL -->
 <div class="cursor-trail" aria-hidden="true">
   @for (particle of cursorParticles; track particle.id) {
     <span
@@ -34,86 +26,124 @@
 </div>
 
 <!-- NAVIGATION -->
-<nav class="navbar" aria-label="Main navigation">
+<header class="site-header">
+  <nav class="navbar" aria-label="Main navigation">
 
-  <a href="#home" class="logo" aria-label="Mahdi Dev - Home">
-    MAHDI<span>.DEV</span>
-  </a>
-
-  <div class="nav-links">
-
-    <a
-      href="#home"
-      class="nav-icon"
-      [class.active]="activeSection === 'home'"
-      [attr.aria-current]="activeSection === 'home' ? 'location' : null"
-      aria-label="Home">
-      <span class="nav-symbol" aria-hidden="true">⌂</span>
-      <span class="nav-tooltip" aria-hidden="true">Home</span>
+    <a class="logo" href="#home" aria-label="Mahdi Dev home">
+      MAHDI<span>.DEV</span>
     </a>
 
-    <a
-      href="#about"
-      class="nav-icon"
-      [class.active]="activeSection === 'about'"
-      [attr.aria-current]="activeSection === 'about' ? 'location' : null"
-      aria-label="About me">
-      <span class="nav-symbol" aria-hidden="true">◉</span>
-      <span class="nav-tooltip" aria-hidden="true">About</span>
-    </a>
+    <div class="nav-links">
 
-    <a
-      href="#skills"
-      class="nav-icon"
-      [class.active]="activeSection === 'skills'"
-      [attr.aria-current]="activeSection === 'skills' ? 'location' : null"
-      aria-label="Technical skills">
-      <span class="nav-symbol" aria-hidden="true">⌘</span>
-      <span class="nav-tooltip" aria-hidden="true">Skills</span>
-    </a>
+      <a
+        href="#home"
+        [class.active]="activeSection === 'home'"
+        [attr.aria-current]="activeSection === 'home' ? 'location' : null"
+        aria-label="Home">
+        <span class="nav-icon">⌂</span>
+        <span class="nav-tooltip">Home</span>
+      </a>
 
-    <a
-      href="#projects"
-      class="nav-icon"
-      [class.active]="activeSection === 'projects'"
-      [attr.aria-current]="activeSection === 'projects' ? 'location' : null"
-      aria-label="Projects">
-      <span class="nav-symbol" aria-hidden="true">▤</span>
-      <span class="nav-tooltip" aria-hidden="true">Projects</span>
-    </a>
+      <a
+        href="#about"
+        [class.active]="activeSection === 'about'"
+        [attr.aria-current]="activeSection === 'about' ? 'location' : null"
+        aria-label="About">
+        <span class="nav-icon">◎</span>
+        <span class="nav-tooltip">About</span>
+      </a>
 
-    <a
-      href="#journey"
-      class="nav-icon"
-      [class.active]="activeSection === 'journey'"
-      [attr.aria-current]="activeSection === 'journey' ? 'location' : null"
-      aria-label="Education and experience">
-      <span class="nav-symbol" aria-hidden="true">⌁</span>
-      <span class="nav-tooltip" aria-hidden="true">Journey</span>
-    </a>
+      <a
+        href="#skills"
+        [class.active]="activeSection === 'skills'"
+        [attr.aria-current]="activeSection === 'skills' ? 'location' : null"
+        aria-label="Skills">
+        <span class="nav-icon">⌘</span>
+        <span class="nav-tooltip">Skills</span>
+      </a>
 
-    <a
-      href="#contact"
-      class="nav-icon"
-      [class.active]="activeSection === 'contact'"
-      [attr.aria-current]="activeSection === 'contact' ? 'location' : null"
-      aria-label="Contact">
-      <span class="nav-symbol" aria-hidden="true">✉</span>
-      <span class="nav-tooltip" aria-hidden="true">Contact</span>
-    </a>
+      <a
+        href="#projects"
+        [class.active]="activeSection === 'projects'"
+        [attr.aria-current]="activeSection === 'projects' ? 'location' : null"
+        aria-label="Projects">
+        <span class="nav-icon">▣</span>
+        <span class="nav-tooltip">Projects</span>
+      </a>
 
-  </div>
+      <a
+        href="#journey"
+        [class.active]="activeSection === 'journey'"
+        [attr.aria-current]="activeSection === 'journey' ? 'location' : null"
+        aria-label="Journey">
+        <span class="nav-icon">⌁</span>
+        <span class="nav-tooltip">Journey</span>
+      </a>
 
-  <a href="#contact" class="nav-contact">
-    Let's Talk <span aria-hidden="true">↗</span>
-  </a>
+      <a
+        href="#contact"
+        [class.active]="activeSection === 'contact'"
+        [attr.aria-current]="activeSection === 'contact' ? 'location' : null"
+        aria-label="Contact">
+        <span class="nav-icon">✉</span>
+        <span class="nav-tooltip">Contact</span>
+      </a>
 
-</nav>
+    </div>
 
-<main id="main-content" tabindex="-1">
+    <div class="nav-actions">
 
-  <!-- 01 - HOME -->
-  <section class="hero" id="home" aria-labelledby="hero-title">
+      <!-- THEME SWITCH -->
+      <button
+        class="theme-switch"
+        type="button"
+        role="switch"
+        [attr.aria-checked]="isLightTheme"
+        [attr.aria-label]="isLightTheme ? 'Switch to dark mode' : 'Switch to light mode'"
+        (click)="toggleTheme()">
+
+        <span class="switch-track">
+
+          <span class="switch-icon dark-icon" aria-hidden="true">🌙︎</span>
+
+          <span class="switch-icon light-icon" aria-hidden="true">☀︎</span>
+
+          <span class="switch-thumb" aria-hidden="true"></span>
+
+        </span>
+      </button>
+
+      <a class="nav-contact" href="#contact">
+        LET'S TALK <span>↗</span>
+      </a>
+
+    </div>
+  </nav>
+</header>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-atmosphere" aria-hidden="true">
+
+      <div class="hero-light hero-light-one"></div>
+      <div class="hero-light hero-light-two"></div>
+
+      <div class="hero-particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+    </div>
 
     <div class="hero-background-grid" aria-hidden="true"></div>
 
@@ -122,37 +152,39 @@
       <div class="hero-content">
 
         <div class="availability">
-          <span class="availability-dot" aria-hidden="true"></span>
-          SOFTWARE ENGINEERING STUDENT
+          <span class="availability-dot"></span>
+          OPEN TO OPPORTUNITIES
         </div>
 
         <p class="hero-intro">HELLO, I'M MAHDI NAIRI</p>
 
-        <h1 id="hero-title">
-          THINK<span aria-hidden="true">.</span><br>
-          BUILD<span aria-hidden="true">.</span><br>
+        <h1>
+          THINK. BUILD.
           <span class="gradient-text">ELECTRIFY.</span>
         </h1>
 
+        <h2 class="hero-role">SOFTWARE ENGINEERING STUDENT</h2>
+
         <p class="hero-description">
-          Building digital experiences through creativity,
-          technology and a passion for software engineering.
+          I build digital experiences by combining creativity, technology,
+          and problem-solving. Exploring ideas, developing solutions,
+          and continuously learning along the way.
         </p>
 
         <div class="hero-actions">
 
           <a href="#projects" class="primary-button">
-            Explore My Work <span aria-hidden="true">↗</span>
+            EXPLORE MY WORK <span>↗</span>
           </a>
 
           <a href="#contact" class="secondary-button">
-            Get In Touch
+            GET IN TOUCH
           </a>
 
         </div>
 
         <div class="hero-location">
-          <span aria-hidden="true">⌖</span>
+          <span>⌖</span>
           MONASTIR, TUNISIA
         </div>
 
@@ -161,220 +193,264 @@
       <!-- PROFILE IMAGE -->
       <div class="hero-image">
 
-        <div class="image-glow" aria-hidden="true"></div>
+        <div class="image-glow"></div>
 
         <div class="image-frame">
           <img
             src="/images/mahdi-profile.jpg"
             alt="Portrait of Mahdi Nairi"
-            width="500"
-            height="600">
+          />
         </div>
 
         <div class="image-tag">
-          <span aria-hidden="true"></span>
-          MAHDI NAIRI
+          <span></span>
+          SOFTWARE DEVELOPER
         </div>
 
       </div>
 
-    </div>
+      <!-- HERO DECORATIONS -->
+      <div class="hero-decoration" aria-hidden="true">
 
-    <!-- DECORATIONS -->
-    <div class="hero-decoration" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-core"></div>
 
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
+        <div class="floating-code code-one">&lt; /&gt;</div>
+        <div class="floating-code code-two">&lt; /&gt;</div>
 
-      <div class="hero-core">
-        <span>MN</span>
       </div>
 
-      <div class="floating-code code-one">&lt;code/&gt;</div>
-      <div class="floating-code code-two">{{ '{ creativity }' }}</div>
-      <div class="floating-code code-three">010101</div>
-
     </div>
 
-    <div class="hero-footer" aria-hidden="true">
-      <span>SCROLL TO DISCOVER</span>
+    <div class="hero-footer">
+      <span>SCROLL TO EXPLORE</span>
       <div class="scroll-line"></div>
-      <span>01 — 06</span>
+      <span>01 / 06</span>
     </div>
 
   </section>
 
-  <!-- 02 - ABOUT -->
-  <section
-    class="section about-section"
-    id="about"
-    aria-labelledby="about-title">
+  <!-- ABOUT -->
+  <section class="about-section section" id="about">
 
-    <div class="section-label">
-      <span aria-hidden="true">02</span> ABOUT ME
+    <div class="section-heading">
+
+      <span class="section-number">01 / ABOUT ME</span>
+
+      <h2>
+        Curiosity drives <span class="gradient-text">creation.</span>
+      </h2>
+
+      <p class="section-subtitle">
+        A little introduction about who I am and what drives me.
+      </p>
+
     </div>
-
-    <h2 class="section-title" id="about-title">
-      Turning ideas into
-      <span class="gradient-text">digital solutions.</span>
-    </h2>
 
     <div class="about-content">
 
-      <p>
-        I'm a Software Engineering student at EPI Digital School,
-        passionate about building modern applications and solving
-        real-world problems through technology.
-      </p>
-
-      <p>
-        I enjoy exploring both frontend and backend development,
-        learning new technologies and transforming ideas into
-        functional digital experiences.
-      </p>
-
-    </div>
-
-  </section>
-
-  <!-- 03 - SKILLS -->
-  <section
-    class="section skills-section"
-    id="skills"
-    aria-labelledby="skills-title">
-
-    <div class="section-label">
-      <span aria-hidden="true">03</span> TECHNICAL SKILLS
-    </div>
-
-    <h2 class="section-title" id="skills-title">
-      Technologies I
-      <span class="gradient-text">Work With.</span>
-    </h2>
-
-    <p class="section-subtitle">
-      Tools and technologies I've used in my development projects.
-    </p>
-
-    <div class="skills-grid" aria-label="Technical skills">
-
-      <div class="skill-item">Angular</div>
-      <div class="skill-item">TypeScript</div>
-      <div class="skill-item">JavaScript</div>
-      <div class="skill-item">HTML5</div>
-      <div class="skill-item">CSS3</div>
-      <div class="skill-item">Java</div>
-      <div class="skill-item">Spring Boot</div>
-      <div class="skill-item">Flutter</div>
-      <div class="skill-item">Dart</div>
-      <div class="skill-item">MySQL</div>
-      <div class="skill-item">Git</div>
-      <div class="skill-item">GitHub</div>
-
-    </div>
-
-  </section>
-
-  <!-- 04 - PROJECTS -->
-  <section
-    class="section projects-section"
-    id="projects"
-    aria-labelledby="projects-title">
-
-    <div class="section-label">
-      <span aria-hidden="true">04</span> SELECTED WORK
-    </div>
-
-    <h2 class="section-title" id="projects-title">
-      Featured <span class="gradient-text">Project.</span>
-    </h2>
-
-    <p class="section-subtitle">
-      A look at one of my development projects.
-    </p>
-
-    <article class="project-card">
-
-      <div class="project-visual">
-
-        <img
-          src="/images/nexora-preview.png"
-          alt="Preview of the Nexora online shopping platform"
-          class="nexora-preview"
-          loading="lazy"
-          width="800"
-          height="500">
-
-      </div>
-
-      <div class="project-info">
-
-        <div class="project-number">PROJECT / 001</div>
-
-        <h3>NEXORA</h3>
-
+      <div class="about-card">
+        <span class="card-index">01</span>
+        <h3>WHO I AM</h3>
         <p>
-          A full-stack platform designed to bring multiple
-          online shops closer to customers through a unified
-          shopping experience.
+          I'm a Software Engineering student at EPI Digital School,
+          passionate about technology and building useful digital solutions.
+          I enjoy exploring new tools, understanding how systems work,
+          and turning ideas into functional applications.
         </p>
-
-        <div class="project-tags" aria-label="Project categories">
-          <span>Full Stack</span>
-          <span>Web Development</span>
-          <span>E-Commerce</span>
-        </div>
-
-        <div class="project-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          COMING SOON     
-        </div>
-        
-        <a href="#contact" class="project-link">
-          DISCUSS THIS PROJECT <span aria-hidden="true">↗</span>
-        </a>
-
       </div>
 
-    </article>
+      <div class="about-card">
+        <span class="card-index">02</span>
+        <h3>WHAT I DO</h3>
+        <p>
+          I explore both frontend and backend development, creating
+          responsive interfaces and working with application logic,
+          databases, and modern development tools.
+        </p>
+      </div>
 
+      <div class="about-card">
+        <span class="card-index">03</span>
+        <h3>MY MINDSET</h3>
+        <p>
+          I believe in continuous learning, practical experience,
+          experimentation, and improving through every project
+          and challenge.
+        </p>
+      </div>
+
+    </div>
   </section>
 
-  <!-- 05 - JOURNEY -->
-  <section
-    class="section journey-section"
-    id="journey"
-    aria-labelledby="journey-title">
+  <!-- SKILLS -->
+  <section class="skills-section section" id="skills">
 
-    <div class="section-label">
-      <span aria-hidden="true">05</span> MY JOURNEY
+    <div class="section-heading">
+
+      <span class="section-number">02 / TECHNICAL SKILLS</span>
+
+      <h2>
+        Tools I use to <span class="gradient-text">create.</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Technologies and tools I've explored through learning and projects.
+      </p>
+
     </div>
 
-    <h2 class="section-title" id="journey-title">
-      Education &amp; <span class="gradient-text">Experience.</span>
-    </h2>
+    <div class="skills-content">
 
-    <div class="journey-grid">
+      <div class="skills-card">
+        <span class="card-index">01</span>
+        <h3>FRONTEND</h3>
+
+        <div class="skill-tags">
+          <span>Angular</span>
+          <span>TypeScript</span>
+          <span>JavaScript</span>
+          <span>HTML5</span>
+          <span>CSS3</span>
+        </div>
+      </div>
+
+      <div class="skills-card">
+        <span class="card-index">02</span>
+        <h3>BACKEND</h3>
+
+        <div class="skill-tags">
+          <span>Java</span>
+          <span>Spring Boot</span>
+          <span>MySQL</span>
+        </div>
+      </div>
+
+      <div class="skills-card">
+        <span class="card-index">03</span>
+        <h3>MOBILE DEVELOPMENT</h3>
+
+        <div class="skill-tags">
+          <span>Flutter</span>
+          <span>Dart</span>
+        </div>
+      </div>
+
+      <div class="skills-card">
+        <span class="card-index">04</span>
+        <h3>TOOLS</h3>
+
+        <div class="skill-tags">
+          <span>Git</span>
+          <span>GitHub</span>
+          <span>VS Code</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects-section section" id="projects">
+
+    <div class="section-heading">
+
+      <span class="section-number">03 / SELECTED WORK</span>
+
+      <h2>
+        Ideas turned into <span class="gradient-text">projects.</span>
+      </h2>
+
+      <p class="section-subtitle">
+        A look at what I'm currently building and exploring.
+      </p>
+
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card">
+
+        <div class="project-image">
+
+          <img
+            src="/images/nexora-preview.png"
+            alt="Nexora project interface preview"
+          />
+
+          <span class="project-number">01</span>
+
+        </div>
+
+        <div class="project-info">
+
+          <div class="project-category">
+            FULL-STACK DEVELOPMENT
+          </div>
+
+          <h3>NEXORA</h3>
+
+          <p>
+            A unified shopping platform designed to bring multiple online
+            shops closer to customers through one connected experience.
+          </p>
+
+          <div class="project-tags">
+            <span>WEB PLATFORM</span>
+            <span>FULL-STACK</span>
+            <span>E-COMMERCE</span>
+          </div>
+
+          <div class="project-status">
+            <span class="availability-dot"></span>
+            IN DEVELOPMENT
+          </div>
+
+          <a href="#contact" class="project-link">
+            DISCUSS THIS PROJECT <span>↗</span>
+          </a>
+
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="journey-section section" id="journey">
+
+    <div class="section-heading">
+
+      <span class="section-number">04 / MY JOURNEY</span>
+
+      <h2>
+        Learning through <span class="gradient-text">experience.</span>
+      </h2>
+
+      <p class="section-subtitle">
+        My educational background and professional experience.
+      </p>
+
+    </div>
+
+    <div class="journey-content">
 
       <div class="journey-column">
 
         <h3>EDUCATION</h3>
 
-        <article class="journey-item">
+        <div class="journey-item">
 
-          <div class="journey-dot" aria-hidden="true"></div>
+          <div class="journey-dot"></div>
 
           <span class="journey-category">EDUCATION</span>
 
-          <h4>EPI Digital School</h4>
+          <h4>EPI DIGITAL SCHOOL</h4>
 
-          <p>
-            Software Engineering student developing
-            technical knowledge and practical skills
-            in software development.
-          </p>
+          <p>Software Engineering Studies</p>
 
-        </article>
+        </div>
 
       </div>
 
@@ -382,73 +458,70 @@
 
         <h3>EXPERIENCE</h3>
 
-        <article class="journey-item">
+        <div class="journey-item">
 
-          <div class="journey-dot" aria-hidden="true"></div>
+          <div class="journey-dot"></div>
 
           <span class="journey-category">INTERNSHIP</span>
 
-          <h4>TBM Monastir</h4>
+          <h4>TBM MONASTIR</h4>
+
+          <p>IT Support &amp; Technical Assistance</p>
 
           <p>
-            IT support and technical assistance involving
-            the sales and repair of IT and office equipment.
+            Experience in IT and office equipment sales,
+            maintenance, and technical assistance.
           </p>
 
-        </article>
+        </div>
 
       </div>
 
     </div>
-
   </section>
 
-  <!-- 06 - CONTACT -->
-  <section
-    class="section contact-section"
-    id="contact"
-    aria-labelledby="contact-title">
+  <!-- CONTACT -->
+  <section class="contact-section section" id="contact">
 
-    <div class="section-label">
-      <span aria-hidden="true">06</span> GET IN TOUCH
+    <div class="section-heading">
+
+      <span class="section-number">05 / CONTACT</span>
+
+      <h2>
+        Let's build something <span class="gradient-text">together.</span>
+      </h2>
+
+      <p class="section-subtitle">
+        Have an idea or want to connect? Feel free to reach out.
+      </p>
+
     </div>
 
-    <h2 id="contact-title">
-      Have an idea?
-      <span class="gradient-text">Let's build it.</span>
-    </h2>
-
-    <p>
-      Interested in collaboration, development opportunities
-      or simply discussing technology? Feel free to reach out.
-    </p>
-
     <a
-      href="mailto:mahdinairi9705@gmail.com"
-      class="primary-button">
-      Send Me an Email <span aria-hidden="true">↗</span>
+      class="contact-email"
+      href="mailto:mahdinairi9705@gmail.com">
+      mahdinairi9705@gmail.com <span>↗</span>
     </a>
 
-    <div class="contact-socials" aria-label="Social profiles">
+    <div class="contact-socials">
 
       <a
         href="https://github.com/mahdi1-nairi"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Visit my GitHub profile (opens in a new tab)">
-        GitHub ↗
+        aria-label="Visit my GitHub profile">
+        GITHUB ↗
       </a>
 
       <a
         href="https://www.linkedin.com/in/mahdi-nairi-a7b843363/"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Visit my LinkedIn profile (opens in a new tab)">
-        LinkedIn ↗
+        aria-label="Visit my LinkedIn profile">
+        LINKEDIN ↗
       </a>
 
     </div>
-
   </section>
 
 </main>
@@ -456,11 +529,11 @@
 <!-- FOOTER -->
 <footer class="footer">
 
-  <a href="#home" class="logo" aria-label="Mahdi Dev - Back to home">
+  <a class="logo" href="#home">
     MAHDI<span>.DEV</span>
   </a>
 
-  <p>Designed &amp; developed by Mahdi Nairi.</p>
+  <p>Designed and developed by Mahdi Nairi.</p>
 
   <span>© 2027 — ALL RIGHTS RESERVED</span>
 
