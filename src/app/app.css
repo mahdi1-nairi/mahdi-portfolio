@@ -2268,3 +2268,11 @@ img {
     font-size: 13px !important;
   }
 }
+/* SPACE BETWEEN COMING SOON AND PROJECT BUTTON */
+.project-status {
+  margin-bottom: 28px !important;
+}
+
+.project-actions {
+  margin-top: 28px !important;
+}
